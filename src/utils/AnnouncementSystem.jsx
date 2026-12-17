@@ -61,7 +61,7 @@ export const AnnouncementBanner = () => {
           <Info size={15} className="text-green-300" />
         </div>
 
-        {/* Zenodo DOI */}
+        {/* Crossref DOI */}
         <div className="flex items-center gap-2">
           <BadgeCheck
             size={15}
@@ -70,9 +70,9 @@ export const AnnouncementBanner = () => {
 
           <p className="text-xs font-medium text-[#713F12] sm:text-sm">
             <span className="font-extrabold text-blue-700">
-              Permanent Zenodo DOIs
+              Permanent Crossref DOIs
             </span>{" "}
-            Included
+            Included 
           </p>
         </div>
 

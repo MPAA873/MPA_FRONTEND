@@ -336,7 +336,7 @@ const About = () => {
             <p className="max-w-3xl mx-auto text-[#854D0E] text-base md:text-lg leading-relaxed">
               Every published manuscript is permanently preserved, globally discoverable,
               and assigned a persistent Digital Object Identifier (DOI) through our
-              direct integration with Zenodo.
+              direct integration with Crossref.
             </p>
 
           </div>
@@ -362,7 +362,7 @@ const About = () => {
                   <h3 className="text-2xl md:text-3xl font-black text-[#713F12] mb-6">
 
                     Digital Preservation &
-                    <span className="text-[#10B981]"> DOI via Zenodo</span>
+                    <span className="text-[#10B981]"> DOI via Crossref</span>
 
                   </h3>
 
@@ -370,7 +370,7 @@ const About = () => {
 
                     To guarantee long-term visibility, permanent discoverability,
                     and research integrity, MPA Research is directly integrated
-                    with <span className="font-bold text-[#10B981]">Zenodo</span>,
+                    with <span className="font-bold text-[#10B981]">Crossref</span>,
                     a trusted open-science repository developed under the
                     European Open Science Cloud initiative and operated by CERN.
 
@@ -406,7 +406,7 @@ const About = () => {
                   {
                     icon: <HardDrive size={22} className="text-white" />,
                     title: "Long-Term Archive",
-                    desc: "Research is securely preserved in Zenodo's trusted repository."
+                    desc: "Research is securely preserved in Crossref's trusted repository."
                   },
                   {
                     icon: <Globe2 size={22} className="text-white" />,

@@ -198,12 +198,12 @@ export const Footer = () => {
                   </span>
                 </p>
 
-                {/* Badge 2: Zenodo Archiving */}
+                {/* Badge 2: Crossref Archiving */}
                 <div>
                   <div className="inline-flex items-center gap-2 rounded-full border border-amber-600/30 bg-amber-950/40 px-3.5 py-1.5 transition-all duration-300 hover:border-amber-500/50 hover:bg-amber-900/40 shadow-sm">
                     <Archive size={13} className="text-amber-400 shrink-0" />
                     <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#EADBCE]">
-                      Archived &middot; via Zenodo
+                      Archived &middot; via Crossref
                       <BadgeCheck size={13} className="text-emerald-400" />
                     </span>
                   </div>

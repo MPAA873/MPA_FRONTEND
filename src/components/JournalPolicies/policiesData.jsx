@@ -443,7 +443,7 @@ export const policies = [
         <p>
           <strong>Preservation.</strong> The full text and metadata of all
           published articles are deposited for permanent preservation in
-          Zenodo, the open digital repository operated by CERN, and each
+          Crossref, the open digital repository operated by CERN, and each
           article is assigned a permanent Digital Object Identifier (DOI)
           through that deposit. This ensures that articles remain
           accessible and citable even if the journal&rsquo;s own website
