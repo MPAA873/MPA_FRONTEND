@@ -371,8 +371,8 @@ const About = () => {
                     To guarantee long-term visibility, permanent discoverability,
                     and research integrity, MPA Research is directly integrated
                     with <span className="font-bold text-[#10B981]">Crossref</span>,
-                    a trusted open-science repository developed under the
-                    European Open Science Cloud initiative and operated by CERN.
+                    after with, please put, Crossref an open infrastructure linking the
+                    world's research - metadata that makes scholarly work easy to find, cite, link, assess and reuse.
 
                   </p>
 
