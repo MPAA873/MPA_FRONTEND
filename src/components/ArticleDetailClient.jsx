@@ -12,12 +12,14 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import ArticleToolsDropdown from "@/components/ArticleToolsDropdown";
+import { doiUrl } from "@/lib/doi";
 
 export default function ArticleDetailClient({ article }) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState("abstract");
   const [showCiteModal, setShowCiteModal] = useState(false);
   const [copied, setCopied] = useState(false);
+  const doiLink = doiUrl(article?.doi);
 
   const keywords = useMemo(() => {
     if (!article?.keywords || article.keywords.length === 0) return [];
@@ -44,7 +46,7 @@ export default function ArticleDetailClient({ article }) {
   };
 
   const citationText = article
-    ? `${formatAuthorCitation(article.authors)} (${new Date(article.publishedAt).getFullYear()}). ${article.title}. MPA Research, Volume ${article.volume}, Issue ${article.issue}, ${article.doi ? article.doi : (typeof window !== "undefined" ? window.location.href : "")}`
+    ? `${formatAuthorCitation(article.authors)} (${new Date(article.publishedAt).getFullYear()}). ${article.title}. MPA Research, Volume ${article.volume}, Issue ${article.issue}, ${doiLink || (typeof window !== "undefined" ? window.location.href : "")}`
     : "";
 
   const handleCopyCitation = () => {
@@ -94,16 +96,16 @@ export default function ArticleDetailClient({ article }) {
             <span className="hidden sm:inline">|</span>
             <span>Paper: {article.paperNumber}</span>
 
-            {article.doi && (
+            {doiLink && (
               <>
                 <span className="hidden sm:inline">|</span>
                 <a
-                  href={article.doi}
+                  href={doiLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline hover:text-white break-all"
                 >
-                  DOI: {article.doi}
+                  DOI: {doiLink}
                 </a>
               </>
             )}
@@ -135,18 +137,18 @@ export default function ArticleDetailClient({ article }) {
             </div>
             <div className="flex items-center gap-2"><Calendar size={16} className="text-green-600 flex-shrink-0" /> Published: <span className="text-[#713F12]">{formattedDate}</span></div>
             <div className="flex items-center gap-2"><Hash size={16} className="text-green-600 flex-shrink-0" /> DOI:
-              {article.doi ? (
+              {doiLink ? (
                 <a
-                  href={article.doi}
+                  href={doiLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#713F12] underline hover:text-green-600 truncate max-w-[220px]"
                 >
-                  {article.doi}
+                  {doiLink}
                 </a>
               ) : (
                 <span className="text-[#713F12]">
-                  {article.paperNumber}
+                  Pending
                 </span>
               )}
             </div>
@@ -167,18 +169,18 @@ export default function ArticleDetailClient({ article }) {
             <div className="flex items-center gap-2 flex-wrap">
               <Hash size={14} className="text-green-600 flex-shrink-0" />
               <span>DOI:</span>
-              {article.doi ? (
+              {doiLink ? (
                 <a
-                  href={article.doi}
+                  href={doiLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#713F12] underline normal-case font-semibold truncate max-w-[200px]"
                 >
-                  {article.doi}
+                  {doiLink}
                 </a>
               ) : (
                 <span className="text-[#713F12] normal-case font-semibold">
-                  {article.paperNumber}
+                  Pending
                 </span>
               )}
             </div>
@@ -402,11 +404,10 @@ export default function ArticleDetailClient({ article }) {
               {/* Copy button */}
               <button
                 onClick={handleCopyCitation}
-                className={`w-full py-3.5 sm:py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all active:scale-95 text-sm sm:text-base shadow-lg ${
-                  copied
+                className={`w-full py-3.5 sm:py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all active:scale-95 text-sm sm:text-base shadow-lg ${copied
                     ? "bg-emerald-600 text-white shadow-emerald-200"
                     : "bg-green-600 hover:bg-green-700 text-white shadow-green-200"
-                }`}
+                  }`}
               >
                 {copied ? (
                   <>

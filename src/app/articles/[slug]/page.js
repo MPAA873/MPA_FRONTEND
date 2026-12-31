@@ -1,6 +1,7 @@
 // app/articles/[slug]/page.js
 
 import ArticleDetailClient from "@/components/ArticleDetailClient";
+import { cleanDoi, doiUrl } from "@/lib/doi";
 
 const SITE_URL = "https://mparesearch.com";
 const JOURNAL_NAME = "MPA Research";
@@ -109,7 +110,7 @@ export async function generateMetadata({ params }) {
       citation_language: "en",
       citation_keywords: keywordList,
       ...(article.doi && {
-        citation_doi: article.doi.replace("https://doi.org/", ""),
+        citation_doi: cleanDoi(article.doi),
       }),
       // One citation_author_institution per author, in the same order —
       // Scholar pairs them positionally with citation_author.
@@ -165,8 +166,8 @@ export default async function ArticlePage({ params }) {
       image: article.files.manuscriptImage,
     }),
     ...(article.doi && {
-      sameAs: article.doi,
-      identifier: article.doi,
+      sameAs: doiUrl(article.doi),
+      identifier: doiUrl(article.doi),
     }),
     ...(article.volume && { volumeNumber: String(article.volume) }),
     ...(article.issue && { issueNumber: String(article.issue) }),
